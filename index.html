@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Reset & Variables */
+        :root {
+            --primary-color: #0056b3; /* Deep Blue */
+            --secondary-color: #004494; /* Slightly Darker Blue for contrast */
+            --accent-color: #e3f2fd;  /* Light Blue */
+            --text-color: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --bg-color: #f5f9fc;
+            --font-main: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layout Utilities */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        /* Hero / About Section */
+        #about {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), #003d80);
+            color: var(--white);
+            padding: 80px 0;
+        }
+
+        .avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            background-color: var(--white);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-color);
+            font-size: 3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .profile-role {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: normal;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        /* Gakuchika Section */
+        #gakuchika {
+            background-color: var(--bg-color);
+        }
+
+        .content-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .gakuchika-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .gakuchika-icon {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .gakuchika-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        /* Gakuchika Body Layout (Flex for PC) */
+        .gakuchika-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+        }
+
+        .gakuchika-content {
+            flex: 1; /* Takes available space */
+        }
+
+        .gakuchika-text p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            color: var(--text-light);
+        }
+
+        .gakuchika-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--primary-color);
+            background: linear-gradient(transparent 70%, var(--accent-color) 70%);
+        }
+
+        /* Stats Box (Visual Emphasis) */
+        .stats-container {
+            display: flex;
+            justify-content: flex-start; /* Align left on PC */
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background-color: var(--accent-color);
+            padding: 15px 25px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 120px; /* Slightly smaller minimum width */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        /* Gakuchika Visual (Image Section) */
+        .gakuchika-visual {
+            flex-basis: 300px; /* Fixed width for the image container on PC */
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--accent-color); /* Light blue background for the image area */
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: inset 0 0 20px rgba(0,50,150,0.05); /* Subtle inner shadow */
+        }
+
+        /* Styling the silhouette image using mask */
+        .silhouette-image {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 200 / 300; /* Adjust based on the image's actual aspect ratio if needed */
+            background-color: var(--primary-color); /* The color of the silhouette */
+            -webkit-mask-image: url('image_0.png');
+            mask-image: url('image_0.png');
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            /* Optional: Add a subtle drop shadow to the silhouette itself */
+            filter: drop-shadow(0 5px 10px rgba(0, 86, 179, 0.3));
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-name {
+                font-size: 1.5rem;
+            }
+            
+            .content-card {
+                padding: 25px;
+            }
+
+            .gakuchika-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .gakuchika-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            /* Stack content and image vertically on smaller screens */
+            .gakuchika-body {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .gakuchika-content {
+                width: 100%;
+            }
+
+            .stats-container {
+                justify-content: center; /* Center stats on mobile */
+            }
+
+            .gakuchika-visual {
+                flex-basis: auto;
+                width: 100%; /* Full width on mobile */
+                max-width: 350px; /* Limit max width for better appearance */
+                margin: 0 auto; /* Center the image container */
+                padding: 30px; /* More padding on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">My Portfolio</a>
+            </div>
+    </header>
+
+    <main>
+        <section id="about">
+            <div class="container">
+                <div class="avatar-placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h1 class="profile-name">[ 秋山幸太郎 ]</h1>
+                <p class="profile-role">[ 日本大学 理工学部　応用情報工学科 ]</p>
+            </div>
+        </section>
+
+        <section id="gakuchika">
+            <div class="container">
+                <h2 class="section-title">学生時代に力を入れたこと</h2>
+                
+                <div class="content-card">
+                    <div class="gakuchika-header">
+                        <div class="gakuchika-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <div class="gakuchika-title">高校バドミントン部でのフットワーク改善への挑戦</div>
+                    </div>
+
+                    <div class="gakuchika-body">
+                        <div class="gakuchika-content">
+                            <div class="gakuchika-text">
+                                <p>
+                                    私が学生時代に最も力を入れたのは、高校バドミントン部でのフットワークの改善です。
+                                    当初、フットワークがなかなか身につかず、コート上で思い通りに動けないという課題を抱えていました。
+                                </p>
+                                
+                                <p>
+                                    この問題を解決するため、私はまず先輩や友人に積極的にコツを聞き、2週間で上達に繋がるヒントを集めました。
+                                    同時に、自分の動きを分析し、<span class="highlight">「足音をたてない」</span>ことを意識すると体幹が安定し、素早く動けることに気が付きました。
+                                </p>
+    
+                                <div class="stats-container">
+                                    <div class="stat-box">
+                                        <span class="stat-label">改善前精度</span>
+                                        <span class="stat-value">65%</span>
+                                    </div>
+                                    <div class="stat-box" style="background: none; box-shadow: none; min-width: auto; padding: 15px 5px;">
+                                        <span class="stat-label">&nbsp;</span>
+                                        <span class="stat-value" style="color: var(--primary-color);"><i class="fas fa-arrow-right"></i></span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-label">改善後精度</span>
+                                        <span class="stat-value">80%</span>
+                                    </div>
+                                </div>
+    
+                                <p>
+                                    この行動の結果、フットワークは自然でスムーズになり、コート内でのスピードが格段に向上。
+                                    体幹のブレがなくなったことで、次に打つショットの精度も65%から80%まで高めることができました。
+                                    この経験から、<span class="highlight">問題解決に向けて自ら考え、目標を持って行動することの大切さ</span>を学びました。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="gakuchika-visual">
+                            <div class="silhouette-image" role="img" aria-label="バドミントンのジャンプスマッシュのシルエット"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Portfolio. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
